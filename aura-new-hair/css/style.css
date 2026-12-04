@@ -1897,3 +1897,37 @@ a {
     filter: drop-shadow(0 10px 12px rgb(58 24 48 / 0.28));
   }
 }
+
+/* ---------- 9. FOTO DO FILME ODx (seção "Esqueça a cápsula") ----------
+   A foto tem a borda esquerda reta: ela "sangra" até a beirada da tela.
+   --sangria = o espaço entre a borda da tela e o começo do .container
+   (a mesma conta do width do .container: min(100% - 2.5rem, 1140px)). */
+.odx__filme {
+  --sangria: calc((100vw - min(100vw - 2.5rem, var(--largura))) / 2);
+  display: block;
+  place-items: normal;                     /* desfaz o "center" da lâmina antiga, que centralizava a foto */
+  min-height: 0;
+  align-self: center;
+}
+.odx__foto {
+  display: block;
+  width: calc(100% + var(--sangria));
+  max-width: none;
+  max-height: 620px;
+  height: auto;
+  position: relative;
+  left: calc(-1 * var(--sangria));         /* puxa a foto até a beirada da tela */
+  margin: 0;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 24px 40px rgb(58 24 48 / 0.35));
+}
+
+@media (max-width: 760px) {
+  .odx__filme { min-height: 0; }
+  .odx__foto {
+    width: calc(85% + var(--sangria));
+    max-height: 440px;
+    margin-bottom: 1rem;
+  }
+}
