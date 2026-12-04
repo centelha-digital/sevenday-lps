@@ -1,0 +1,11 @@
+# Arquivos que NÃO vão para o GitHub
+
+# Referências de LPs de outras marcas (uso interno, não podem ser publicadas)
+Ex-lps/
+
+# Configurações pessoais do VS Code
+.vscode/
+
+# Arquivos de sistema do Windows
+Thumbs.db
+desktop.ini
