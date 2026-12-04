@@ -1923,6 +1923,15 @@ a {
   filter: drop-shadow(0 24px 40px rgb(58 24 48 / 0.35));
 }
 
+/* Computador: a foto fica dentro da coluna, perto do texto (sem sangrar).
+   Numa tela de 1366 px ela começa a ~115 px da borda da tela. */
+@media (min-width: 761px) {
+  .odx__foto {
+    width: 100%;
+    left: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .odx__filme { min-height: 0; }
   .odx__foto {
