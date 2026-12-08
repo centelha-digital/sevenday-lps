@@ -1,0 +1,1945 @@
+/* =========================================================
+   LP Artiplus · SevenDay Natural
+   Estrutura: 1. Tokens  2. Base  3. Componentes  4. Seções
+              5. Arcos decorativos  6. Responsivo  7. Movimento reduzido
+   Base: LP do Aura New Hair (mesma estrutura, outra paleta)
+   ========================================================= */
+
+/* ---------- 1. TOKENS (variáveis) ---------- */
+:root {
+  /* cores (tiradas da caixa bordô do Artiplus) */
+  --vinho-vivo: #b3262c;
+  /* títulos, faixas e botões: branco sobre ele = 6,5:1 */
+  --vinho-profundo: #7a1f22;
+  /* a cor da caixa; faixas escuras: branco sobre ele = 10,3:1 */
+  --vinho-medio: #e07a6e;
+  /* ícones e bordas (nunca com texto em cima) */
+  --rose: #f2c9c2;
+  /* faixas claras */
+  --rose-claro: #f8e1dc;
+  /* bordas suaves dentro das seções claras */
+  --vinho-nevoa: #fbf0ed;
+  /* fundo base da página */
+  --laranja: #e0672a;
+  /* detalhe dos arcos da caixa (só títulos grandes) */
+  --roxo: #5e2a6b;
+  /* detalhe dos arcos da caixa */
+  --branco: #ffffff;
+  --cacau: #3b1416;
+  /* texto e rodapé, no lugar do preto */
+  --cacau-suave: #6e3a3a;
+  /* textos secundários */
+  --verde-escuro: #3f7d1f;
+  /* botão do header (padrão SevenDay) */
+  --verde-seven: #6db33f;
+  --prata: linear-gradient(
+    100deg,
+    #8e8e93 0%,
+    #ececef 35%,
+    #a7a7ad 55%,
+    #f7f7f9 72%,
+    #8e8e93 100%
+  );
+
+  /* tipografia */
+  --f-produto: "Poiret One", "Josefin Sans", sans-serif;
+  --f-titulo: "Josefin Sans", system-ui, sans-serif;
+  --f-texto: "Nunito Sans", system-ui, sans-serif;
+
+  /* escala tipográfica (razão ~1.25) */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --t-2xl: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+
+  /* espaçamento e forma */
+  --secao-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --raio-sm: 10px;
+  --raio: 20px;
+  --raio-lg: 32px;
+  --largura: 1140px;
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-texto);
+  font-size: var(--t-base);
+  line-height: 1.65;
+  color: var(--cacau);
+  background: var(--vinho-nevoa);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* "clip" corta só na horizontal: os arcos podem atravessar de uma seção
+   para a outra (vertical), mas nunca criam rolagem lateral */
+main {
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulo);
+  line-height: 1.12;
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--t-2xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--vinho-profundo);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* nas faixas escuras, o contorno de foco fica branco para aparecer */
+.filme-sec :focus-visible,
+.porque :focus-visible,
+.kits :focus-visible,
+.garantia :focus-visible,
+.rodape :focus-visible {
+  outline-color: var(--branco);
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--largura));
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+  /* conteúdo sempre acima dos arcos */
+}
+
+.container--estreito {
+  max-width: 720px;
+}
+
+.titulo-centro {
+  text-align: center;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--cacau);
+  color: var(--branco);
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio-sm);
+  z-index: 100;
+}
+
+.pular:focus {
+  top: 1rem;
+}
+
+/* ---------- 3. COMPONENTES ---------- */
+
+/* Botões em pílula */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: var(--t-sm);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 0.85rem 1.5rem 0.75rem;
+  /* Josefin tem a linha de base alta: compensa embaixo */
+  border-radius: 6px;
+  /* quase quadrado (antes era 999px, pílula) */
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* No Artiplus o vinho vivo já passa em texto pequeno (6,5:1),
+   então o botão principal pode ser o tom vivo */
+.btn--vinho {
+  background: var(--vinho-vivo);
+  color: var(--branco);
+  /* fundo claro → sombra escura */
+  box-shadow: 0 10px 22px rgb(59 20 22 / 0.35);
+}
+
+.btn--vinho:hover {
+  background: var(--vinho-profundo);
+}
+
+.btn--verde {
+  background: var(--verde-escuro);
+  color: var(--branco);
+  box-shadow: 0 8px 18px rgb(59 20 22 / 0.3);
+}
+
+/* Botão claro, para as faixas escuras (hero, filme, por que, garantia):
+   fundo escuro → sombra clara, um "brilho" em volta do botão */
+.btn--claro {
+  background: var(--branco);
+  color: var(--vinho-profundo);
+  box-shadow: 0 10px 28px rgb(255 255 255 / 0.35);
+}
+
+.btn--claro:hover {
+  background: var(--rose-claro);
+}
+
+/* botões soltos dentro de um parágrafo centralizado */
+.centro {
+  text-align: center;
+  margin: 2.5rem 0 0;
+}
+
+.btn--verde:hover {
+  background: #336819;
+}
+
+.btn--grande {
+  font-size: var(--t-base);
+  padding: 1.1rem 2.2rem 1rem;
+}
+
+/* Espaços reservados para imagens que ainda vão chegar */
+.placeholder {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--vinho-medio);
+  border-radius: var(--raio);
+  color: var(--vinho-profundo);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  background: rgb(255 255 255 / 0.4);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Seção: só ela controla o espaço vertical (evita padding duplicado) */
+.secao {
+  position: relative;
+  padding-block: var(--secao-y);
+}
+
+/* Divisores entre seções
+   4 formas: camadas (3 ondas), curva (arco), gotas (tinta escorrendo)
+   e respingo (borda orgânica com gotinhas).
+   - no FIM de uma seção: pinta com a cor do início da PRÓXIMA
+   - no TOPO (gotas): pinta com a cor do fim da ANTERIOR, "escorrendo" */
+.secao--div-fim {
+  --div-h: clamp(60px, 9vw, 130px);
+  padding-bottom: calc(var(--secao-y) + var(--div-h));
+}
+
+.secao--div-topo {
+  --div-h-topo: clamp(70px, 8vw, 120px);
+  padding-top: calc(var(--secao-y) + var(--div-h-topo));
+}
+
+.div {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  /* evita uma linha fina entre as seções */
+  width: 100%;
+  height: var(--div-h);
+  z-index: 1;
+  pointer-events: none;
+  fill: currentColor;
+  /* "currentColor" = a cor do texto do SVG, definida pelas classes .cor--* */
+}
+
+.div--topo {
+  top: -1px;
+  bottom: auto;
+  height: var(--div-h-topo);
+}
+
+.div--inv {
+  transform: scaleX(-1);
+}
+
+/* camadas: as duas de trás são sempre avermelhadas e translúcidas */
+.div__c1 {
+  fill: var(--vinho-medio);
+  opacity: 0.45;
+}
+
+.div__c2 {
+  fill: var(--vinho-vivo);
+  opacity: 0.3;
+}
+
+.cor--nevoa {
+  color: var(--vinho-nevoa);
+}
+
+.cor--rose {
+  color: var(--rose);
+}
+
+.cor--profundo {
+  color: var(--vinho-profundo);
+}
+
+.cor--vivo {
+  color: var(--vinho-vivo);
+}
+
+.cor--cacau {
+  color: var(--cacau);
+}
+
+/* ---------- 4. SEÇÕES ---------- */
+
+/* 0 · Barra de topo + header */
+.barra-topo {
+  background: var(--vinho-profundo);
+  color: var(--branco);
+  text-align: center;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+}
+
+.barra-topo p {
+  margin: 0;
+}
+
+.barra-topo span {
+  margin-inline: 0.6rem;
+  opacity: 0.7;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(251 240 237 / 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s;
+}
+
+.header.rolou {
+  box-shadow: 0 6px 24px rgb(59 20 22 / 0.1);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 72px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--cacau);
+}
+
+.logo__seven {
+  font-family: var(--f-texto);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--verde-escuro);
+}
+
+.logo__natural {
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding-left: 0.9rem;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav a {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  text-decoration: none;
+  padding-block: 0.4rem;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+  border-bottom-color: var(--vinho-vivo);
+}
+
+/* 1 · Hero (vermelho forte, como no modelo "Red Max")
+   Camadas, de trás para frente:
+   1. fundo vermelho (degradê)
+   2. fotos nas laterais (.hero__foto), em preto e branco e "multiplicadas"
+      pelo vermelho, o que as deixa tingidas; somem em direção ao centro
+   3. painel escuro atrás da caixa, com outra foto e linhas de luz
+   4. texto e caixa
+
+   TODO: fotos de joelhos e cotovelos. Salve em assets/img/hero/ (WebP, até
+   ~150 KB) e troque "none" por url("../assets/img/hero/NOME.webp"). */
+.hero {
+  --foto-esq: none;
+  --foto-dir: none;
+  --foto-painel: none;
+  background:
+    radial-gradient(
+      ellipse 70% 80% at 25% 40%,
+      #e3232a 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #d1161a 0%, #b81519 100%);
+  color: var(--branco);
+  padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(3.5rem, 2rem + 4vw, 5.5rem);
+  overflow: hidden;
+  /* hidden (e não clip): o painel é bem mais alto que o hero e é cortado em cima e embaixo */
+  isolation: isolate;
+  /* isolate: o "multiply" das fotos só mistura com o vermelho do hero, nada de fora */
+}
+
+.hero__foto {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--foto-esq) center / cover no-repeat;
+  /* foto em preto e branco + multiply = foto tingida com a cor de baixo (vermelho) */
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+
+.hero__foto--esq {
+  left: 0;
+  /* a máscara deixa a foto sumir aos poucos em direção ao centro */
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 35%, transparent 100%);
+}
+
+.hero__foto--dir {
+  right: 0;
+  background-image: var(--foto-dir);
+  -webkit-mask-image: linear-gradient(270deg, #000 35%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 35%, transparent 100%);
+}
+
+.hero :focus-visible {
+  outline-color: var(--branco);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero__produto {
+  /* H1: o nome do produto é o protagonista */
+  font-family: var(--f-produto);
+  font-weight: 400;
+  font-size: clamp(2.56rem, 1.6rem + 4.8vw, 5.12rem);
+  line-height: 0.95;
+  color: var(--branco);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.25em;
+}
+
+.hero__titulo {
+  color: var(--branco);
+  max-width: 16ch;
+}
+
+.hero__sub {
+  font-size: var(--t-lg);
+  line-height: 1.6;
+  max-width: 34em;
+  color: #fde7e4;
+}
+
+.selos {
+  list-style: none;
+  padding: 0;
+  margin: 1.8rem 0 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.selos li {
+  background: var(--branco);
+  color: var(--cacau);
+  box-shadow: 0 6px 16px rgb(40 6 8 / 0.25);
+  border: 1.5px solid var(--rose);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: var(--t-sm);
+}
+
+.selos strong {
+  color: var(--vinho-vivo);
+}
+
+.hero__garantias {
+  margin-top: 1rem;
+  font-size: var(--t-xs);
+  color: #fde7e4;
+}
+
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+}
+
+/* painel escuro atrás da caixa, do topo ao fim do hero */
+.hero__painel {
+  position: absolute;
+  top: -400px;
+  bottom: -400px;
+  left: 50%;
+  width: 62%;
+  transform: translateX(-50%);
+  /* 2 camadas: o degradê escuro POR CIMA da foto (a 1ª da lista fica na frente).
+     "400px top" empurra a foto para baixo, para começar no topo visível do hero */
+  background:
+    linear-gradient(180deg, rgb(110 6 10 / 0.55), rgb(150 10 14 / 0.45)),
+    var(--foto-painel) center 400px / cover no-repeat,
+    rgb(150 10 14 / 0.2);
+  background-blend-mode: multiply, luminosity, normal;
+  border-inline: 1px solid rgb(255 200 195 / 0.55);
+  /* box-shadow com "inset" brilha para dentro; sem inset, para fora */
+  box-shadow:
+    -6px 0 18px -6px rgb(255 90 90 / 0.6),
+    6px 0 18px -6px rgb(255 90 90 / 0.6);
+  pointer-events: none;
+}
+
+/* "flares": pontos de luz nas duas linhas, como no modelo.
+   ::before e ::after são 2 elementos "de graça" que o CSS cria no painel */
+.hero__painel::before,
+.hero__painel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, rgb(255 140 140 / 0.6), transparent);
+  filter: blur(1px);
+}
+
+.hero__painel::before {
+  left: -5px;
+  top: calc(400px + 8%);
+}
+
+.hero__painel::after {
+  right: -5px;
+  top: calc(400px + 22%);
+}
+
+/* brilho redondo atrás da caixa */
+.hero__brilho {
+  position: absolute;
+  width: min(440px, 95%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 120 110 / 0.55) 0%,
+    rgb(255 60 60 / 0.25) 45%,
+    transparent 70%
+  );
+}
+
+.hero__caixa-img {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 90%);
+  height: auto;
+  filter: drop-shadow(0 22px 26px rgb(40 6 8 / 0.45));
+  animation: flutuar 4.5s ease-in-out infinite;
+  /* sobe 30px. "translate" é uma propriedade separada do "transform":
+     assim ela soma com a animação (que usa transform) em vez de brigar com ela */
+  translate: 0 -30px;
+}
+
+/* sombra no "chão": encolhe quando a caixa sobe, dando a ideia de flutuação */
+.hero__sombra {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 52%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(40 6 8 / 0.55), transparent);
+  transform: translateX(-50%);
+  animation: sombra 4.5s ease-in-out infinite;
+}
+
+/* Sobe e desce devagar */
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* A sombra usa o mesmo tempo (4.5s) da caixa: as duas andam juntas.
+   O translateX(-50%) se repete nos quadros para a sombra não sair do centro. */
+@keyframes sombra {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.82);
+    opacity: 0.6;
+  }
+}
+
+/* 1b · Faixas cruzadas entre o hero e a identificação (como no modelo)
+   A caixa .faixas tem metade de cima vermelha e metade de baixo névoa,
+   e as duas faixas, inclinadas para lados opostos, se cruzam no meio. */
+.faixas {
+  position: relative;
+  z-index: 3;
+  height: clamp(90px, 9vw, 130px);
+  margin-block: -1px;
+  background: linear-gradient(
+    180deg,
+    #b81519 0 50%,
+    /* mesma cor do fim do hero */
+    var(--vinho-nevoa) 50% 100%
+  );
+  overflow: hidden;
+}
+
+.faixa {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 50%;
+  padding-block: 0.55rem 0.4rem;
+  background: #f4ecea;
+  box-shadow: 0 8px 18px rgb(40 6 8 / 0.3);
+  overflow: hidden;
+}
+
+.faixa--tras {
+  transform: translateY(-50%) rotate(2.5deg);
+  background: #e6d9d6;
+  filter: blur(0.4px);
+}
+
+.faixa--frente {
+  transform: translateY(-50%) rotate(-2.5deg);
+}
+
+.faixa__trilho {
+  margin: 0;
+  width: max-content;
+  /* largura do conteúdo: o texto fica numa linha só, sem quebrar */
+  white-space: nowrap;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: var(--t-lg);
+  letter-spacing: 0.06em;
+  color: var(--vinho-vivo);
+  animation: rolar 30s linear infinite;
+}
+
+.faixa--tras .faixa__trilho {
+  animation-direction: reverse;
+  color: var(--vinho-profundo);
+}
+
+.faixa__trilho span {
+  margin-inline: 0.7rem;
+  color: var(--laranja);
+}
+
+/* Faixas entre Kits e Garantia: em cima o vermelho dos kits,
+   embaixo o vinho profundo da garantia */
+.faixas--kits {
+  background: linear-gradient(
+    180deg,
+    var(--vinho-vivo) 0 50%,
+    var(--vinho-profundo) 50% 100%
+  );
+}
+
+/* O texto está repetido 2 vezes. Andando -50%, a 2ª metade chega
+   exatamente onde a 1ª começou: o "pulo" de volta é invisível. */
+@keyframes rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 2 · Identificação */
+.identificacao {
+  text-align: center;
+  padding-top: calc(var(--secao-y) * 0.7);
+}
+
+.identificacao p {
+  font-size: var(--t-lg);
+  color: var(--cacau-suave);
+}
+
+.identificacao__destaque {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  color: var(--vinho-vivo) !important;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--rose);
+}
+
+/* 3 · Diferencial: filme orodispersível (faixa forte) */
+.filme-sec {
+  background:
+    radial-gradient(circle at 12% 45%, var(--vinho-vivo) 0%, transparent 30%),
+    radial-gradient(circle at 90% 45%, var(--vinho-vivo) 0%, transparent 28%),
+    var(--vinho-profundo);
+  color: var(--branco);
+  overflow-x: clip;
+}
+
+.filme-sec__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.filme-sec h2 {
+  font-size: var(--t-2xl);
+}
+
+.filme-sec__intro {
+  font-size: var(--t-lg);
+  max-width: 32em;
+}
+
+.filme-sec__visual {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+
+/* O "filme": lâmina translúcida verde (o corante do Artiplus é clorofila).
+   O ::before desenha a segunda lâmina, atrás: são 2 filmes por sachê. */
+.filme {
+  width: 210px;
+  height: 290px;
+  border-radius: 18px;
+  background: linear-gradient(
+    150deg,
+    rgb(170 225 160 / 0.75),
+    rgb(120 190 110 / 0.35) 60%,
+    rgb(170 225 160 / 0.55)
+  );
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    0 30px 60px rgb(30 8 10 / 0.35),
+    inset 0 0 30px rgb(255 255 255 / 0.25);
+  transform: rotate(-10deg);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.filme::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  background: rgb(170 225 160 / 0.3);
+  transform: rotate(16deg) translate(30px, 10px);
+  z-index: -1;
+}
+
+.filme span {
+  font-family: var(--f-titulo);
+  font-weight: 300;
+  font-size: 4rem;
+  color: var(--branco);
+  text-shadow: 0 2px 10px rgb(30 8 10 / 0.3);
+}
+
+.filme-sec__lista {
+  list-style: none;
+  padding: 0;
+  margin: 2.2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem 2rem;
+}
+
+.filme-sec__lista li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.filme-sec__lista svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  fill: none;
+  stroke: var(--branco);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.filme-sec__lista strong {
+  display: block;
+  font-family: var(--f-titulo);
+  font-size: var(--t-lg);
+  line-height: 1.3;
+}
+
+.filme-sec__btn,
+.porque__btn,
+.para-quem__btn {
+  margin-top: 2.2rem;
+}
+
+/* dentro de um grid, o botão esticaria até a largura da coluna:
+   justify-self: start deixa ele só do tamanho do texto */
+.porque__btn {
+  justify-self: start;
+}
+
+.identificacao .btn {
+  margin-top: 0.5rem;
+}
+
+.filme-sec__lista span {
+  font-size: var(--t-sm);
+  opacity: 0.92;
+}
+
+/* 4 · Composição */
+.nutrientes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+.nutriente {
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 1.8rem;
+  border: 1px solid var(--rose-claro);
+}
+
+.nutriente h3 {
+  color: var(--vinho-vivo);
+}
+
+.nutriente__itens {
+  font-size: var(--t-sm);
+  color: var(--cacau-suave);
+}
+
+.nutriente p:last-child {
+  margin-bottom: 0;
+}
+
+.nutriente--destaque {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.2rem 2.8rem;
+  border-radius: var(--raio-lg);
+  background: linear-gradient(120deg, var(--branco) 55%, var(--rose-claro));
+}
+
+.nutriente__numero {
+  font-family: var(--f-titulo);
+  font-weight: 300;
+  font-size: clamp(3.6rem, 2.6rem + 4.5vw, 6rem);
+  line-height: 0.9;
+  color: var(--vinho-vivo);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.nutriente__numero span {
+  font-size: 0.5em;
+  color: var(--laranja);
+  margin-inline: 0.1em;
+  vertical-align: 0.35em;
+}
+
+.nutriente--destaque p {
+  font-size: var(--t-lg);
+}
+
+/* precisa repetir aqui: a regra de cima (.nutriente--destaque p) é mais
+   "forte" (especificidade maior) que .nutriente__numero sozinha */
+.nutriente--destaque .nutriente__numero {
+  font-size: clamp(3.6rem, 2.6rem + 4.5vw, 6rem);
+}
+
+.nutriente__vd {
+  font-size: var(--t-sm) !important;
+  color: var(--cacau-suave);
+}
+
+.pendente {
+  font-size: var(--t-sm);
+  color: var(--vinho-profundo);
+  background: var(--vinho-nevoa);
+  border-radius: var(--raio-sm);
+  padding: 0.4rem 0.7rem;
+}
+
+/* Tabela nutricional (abre e fecha com <details>) */
+.tabela {
+  margin: 2rem auto 0;
+  max-width: 760px;
+  background: var(--branco);
+  border-radius: var(--raio);
+  border: 1px solid var(--rose-claro);
+}
+
+.tabela summary {
+  cursor: pointer;
+  padding: 1.1rem 1.5rem;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  color: var(--vinho-vivo);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabela summary::-webkit-details-marker {
+  display: none;
+}
+
+.tabela summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 300;
+  transition: transform 0.25s;
+}
+
+.tabela[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.tabela__corpo {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+
+.tabela caption {
+  text-align: left;
+  font-size: var(--t-xs);
+  color: var(--cacau-suave);
+  padding-bottom: 0.8rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--rose-claro);
+  text-align: right;
+}
+
+.tabela th[scope="row"],
+.tabela thead th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabela thead th {
+  font-family: var(--f-titulo);
+  color: var(--vinho-vivo);
+}
+
+.tabela__nota {
+  font-size: var(--t-xs);
+  color: var(--cacau-suave);
+  margin-top: 1rem;
+}
+
+/* 5 · Por que escolher (faixa forte, vinho vivo) */
+.porque {
+  background: var(--vinho-vivo);
+  color: var(--branco);
+}
+
+.porque__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.porque h2 {
+  font-size: var(--t-2xl);
+  max-width: 11ch;
+}
+
+.porque__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.porque__lista li {
+  padding: 1.1rem 0 1.1rem 2.6rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  position: relative;
+  font-size: var(--t-lg);
+}
+
+.porque__lista li::before {
+  /* marcador: um pequeno arco, como os da caixa */
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 1.35rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 4px solid var(--branco);
+  border-left-color: transparent;
+  transform: rotate(-45deg);
+}
+
+.porque__lista strong {
+  font-family: var(--f-titulo);
+}
+
+/* 6 · Como usar (sequência real: por isso numerado) */
+.como-usar {
+  background: var(--rose);
+}
+
+.passos {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+.passos::before {
+  /* linha que liga os passos */
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: 16%;
+  right: 16%;
+  border-top: 2px dashed var(--vinho-vivo);
+  opacity: 0.5;
+}
+
+.passos li {
+  text-align: center;
+  position: relative;
+}
+
+.passos__num {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: var(--vinho-vivo);
+  color: var(--branco);
+  font-family: var(--f-titulo);
+  font-weight: 300;
+  font-size: 2.4rem;
+  padding-top: 0.3rem;
+  box-shadow: 0 0 0 8px var(--rose);
+}
+
+.passos p {
+  font-size: var(--t-lg);
+  max-width: 16em;
+  margin-inline: auto;
+}
+
+.dica {
+  text-align: center;
+  margin: 2.5rem auto 0;
+  max-width: 36em;
+  font-size: var(--t-sm);
+  color: var(--cacau-suave);
+  background: var(--branco);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+}
+
+/* 7 · Para quem é */
+.para-quem__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.indicacao {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.indicacao li {
+  background: var(--branco);
+  border-radius: var(--raio-sm);
+  padding: 1rem 1.2rem 1rem 3.2rem;
+  position: relative;
+}
+
+.indicacao li::before {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 800;
+  width: 1.5rem;
+  text-align: center;
+}
+
+.indicacao--sim::before {
+  content: "✓";
+  color: var(--verde-escuro);
+}
+
+.indicacao--nao::before {
+  content: "✕";
+  color: var(--vinho-vivo);
+}
+
+.indicacao--alerta::before {
+  content: "!";
+  color: var(--vinho-vivo);
+}
+
+.indicacao--nao,
+.indicacao--alerta {
+  border: 1.5px solid var(--vinho-medio);
+}
+
+.para-quem__visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 380px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--branco) 0%,
+    var(--rose-claro) 55%,
+    transparent 72%
+  );
+}
+
+.arco--grande {
+  width: 88%;
+  animation: girar 40s linear infinite;
+}
+
+/* 9 · Kits (faixa forte; sem decorativos) */
+.kits {
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% 0%,
+      #c9343a,
+      transparent 70%
+    ),
+    var(--vinho-vivo);
+  color: var(--branco);
+}
+
+.kits h2 {
+  font-size: var(--t-2xl);
+  margin-bottom: 0.3rem;
+}
+
+.kits__sub {
+  text-align: center;
+  font-size: var(--t-lg);
+  margin-bottom: 3rem;
+}
+
+.kits__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+.kit {
+  background: var(--branco);
+  color: var(--cacau);
+  border-radius: var(--raio);
+  padding: 2.4rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+}
+
+.kit__etiqueta {
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  margin: 0;
+  background: var(--cacau);
+  color: var(--branco);
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: var(--t-xs);
+  padding: 0.4rem 1rem 0.3rem;
+  border-radius: 999px;
+}
+
+.kit__nome {
+  font-size: 1.6rem;
+  margin-bottom: 0.1rem;
+}
+
+.kit__duracao {
+  color: var(--cacau-suave);
+  font-size: var(--t-sm);
+}
+
+/* o preço por dia é o número mais importante do card */
+.kit__dia {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--vinho-vivo);
+  margin: 0.8rem 0 0.9rem;
+}
+
+.kit__dia span {
+  font-size: 0.45em;
+  vertical-align: 0.6em;
+}
+
+.kit__dia small {
+  display: block;
+  font-size: 0.35em;
+  font-weight: 600;
+  color: var(--cacau-suave);
+  margin-top: 0.4rem;
+}
+
+.kit__parcela {
+  font-weight: 800;
+  margin-bottom: 0.1rem;
+}
+
+.kit__vista {
+  font-size: var(--t-xs);
+  color: var(--cacau-suave);
+}
+
+.kit__economia {
+  font-size: var(--t-sm);
+  font-weight: 800;
+  color: var(--verde-escuro);
+  background: #eaf4e2;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  margin-inline: auto;
+}
+
+.kit__extras {
+  list-style: none;
+  padding: 1rem 0 0;
+  margin: 0 0 1.4rem;
+  border-top: 1px solid var(--rose-claro);
+  font-size: var(--t-sm);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.kit__btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.kit--destaque {
+  outline: 4px solid var(--cacau);
+  transform: scale(1.04);
+  z-index: 1;
+}
+
+.kit--destaque .kit__etiqueta {
+  background: var(--verde-escuro);
+}
+
+.placeholder--brinde {
+  min-height: 90px;
+  margin-bottom: 1.2rem;
+}
+
+/* ":has()" = "que contém". Card SEM foto de brinde: o espaço livre
+   fica embaixo da lista, para os botões ficarem alinhados */
+.kit:not(:has(.placeholder--brinde)) .kit__extras {
+  margin-bottom: auto;
+  padding-bottom: 1.4rem;
+}
+
+.kits__nota {
+  text-align: center;
+  font-size: var(--t-sm);
+  margin-top: 2.5rem;
+}
+
+/* 10 · Garantia (faixa vinho profundo; sem decorativos) */
+.garantia {
+  background: var(--vinho-profundo);
+  color: var(--branco);
+}
+
+.garantia__grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 900px;
+}
+
+.selo-garantia {
+  width: 220px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 30deg,
+    #8e8e93,
+    #f7f7f9,
+    #a7a7ad,
+    #ececef,
+    #8e8e93,
+    #f7f7f9,
+    #8e8e93
+  );
+  display: grid;
+  place-content: center;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 40px rgb(20 5 6 / 0.35);
+}
+
+.selo-garantia::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--vinho-vivo);
+}
+
+.selo-garantia span {
+  position: relative;
+  color: var(--branco);
+}
+
+.selo-garantia__num {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 4.6rem;
+  line-height: 0.9;
+  padding-top: 0.5rem;
+}
+
+.selo-garantia__txt {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+
+.garantia__regras {
+  margin: 1.5rem 0;
+}
+
+.garantia__regras dt {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.garantia__regras dd {
+  margin: 0.2rem 0 1.2rem;
+  font-size: var(--t-lg);
+}
+
+.garantia__selos {
+  font-size: var(--t-sm);
+  opacity: 0.85;
+}
+
+/* 11 · FAQ */
+.faq {
+  background: var(--rose);
+  overflow-x: clip;
+}
+
+.faq__lista {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 2.5rem;
+}
+
+.faq details {
+  background: var(--branco);
+  border-radius: var(--raio-sm);
+  overflow: hidden;
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 1.4rem;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--vinho-vivo);
+  font-size: 1.4rem;
+  line-height: 1;
+  font-weight: 300;
+  transition: transform 0.25s;
+}
+
+.faq details[open] summary {
+  background: var(--vinho-vivo);
+  color: var(--branco);
+}
+
+.faq details[open] summary::after {
+  color: var(--branco);
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  padding: 1rem 1.4rem 1.2rem;
+  margin: 0;
+}
+
+/* 12 · Rodapé */
+.rodape {
+  background: var(--cacau);
+  color: #f5e3df;
+  padding-block: 3rem 6rem;
+  font-size: var(--t-sm);
+}
+
+.rodape h2 {
+  font-size: var(--t-lg);
+  color: var(--branco);
+}
+
+.rodape__advertencias {
+  max-width: 820px;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.rodape__info p {
+  margin-bottom: 0.4rem;
+}
+
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1.2rem 0;
+}
+
+.rodape__links a {
+  color: var(--rose);
+}
+
+.rodape__copy {
+  opacity: 0.75;
+  font-size: var(--t-xs);
+}
+
+/* CTA fixo (só no celular) */
+.cta-fixo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem calc(0.8rem + env(safe-area-inset-bottom));
+  background: var(--branco);
+  box-shadow: 0 -8px 24px rgb(59 20 22 / 0.15);
+  transform: translateY(110%);
+  transition: transform 0.3s ease;
+}
+
+.cta-fixo p {
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+.cta-fixo strong {
+  color: var(--vinho-vivo);
+}
+
+.cta-fixo.visivel {
+  transform: translateY(0);
+}
+
+/* ---------- 5. ARCOS DECORATIVOS (SVG nos cantos) ----------
+   Ficam atrás do conteúdo (z-index 1; o .container é 2) e balançam devagar.
+   Nunca em Kits, Garantia e Advertências. */
+.arco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  height: auto;
+  transform-origin: 50% 50%;
+  animation: balanco 9s ease-in-out infinite;
+}
+
+.arco--ident {
+  width: 280px;
+  right: -150px;
+  top: 12%;
+  --giro: -10deg;
+  animation-delay: -4s;
+  opacity: 0.6;
+}
+
+.arco--filme {
+  /* sobre a faixa escura, os arcos ficam bem discretos */
+  width: 360px;
+  right: -170px;
+  top: 6%;
+  --giro: -20deg;
+  animation-delay: -1s;
+  opacity: 0.35;
+}
+
+.arco--composicao {
+  width: 300px;
+  left: -160px;
+  top: 28%;
+  --giro: 8deg;
+  animation-delay: -5s;
+  opacity: 0.5;
+}
+
+.arco--porque {
+  width: 300px;
+  left: -160px;
+  bottom: 8%;
+  --giro: 22deg;
+  animation-delay: -7s;
+  opacity: 0.35;
+}
+
+.arco--como-usar {
+  width: 280px;
+  right: -150px;
+  top: -30px;
+  --giro: -24deg;
+  animation-delay: -2s;
+  opacity: 0.55;
+}
+
+.arco--faq {
+  width: 280px;
+  left: -160px;
+  top: 30%;
+  --giro: -6deg;
+  animation-delay: -8s;
+  opacity: 0.5;
+}
+
+/* Arcos sobre as transições (pedidos pelo Cadinho):
+   ficam em cima do divisor (z-index 2), centralizados na "costura" entre as seções */
+.arco--trans-34 {
+  width: 220px;
+  right: 8%;
+  top: -70px;
+  z-index: 2;
+  --giro: -8deg;
+  animation-delay: -3s;
+}
+
+.arco--trans-79 {
+  width: 240px;
+  left: 6%;
+  bottom: -60px;
+  z-index: 2;
+  --giro: 6deg;
+  animation-delay: -6s;
+}
+
+/* "var(--giro, 0deg)": usa o --giro de cada arco; se não tiver, 0deg */
+@keyframes balanco {
+  0%,
+  100% {
+    transform: rotate(var(--giro, 0deg));
+  }
+
+  50% {
+    transform: rotate(calc(var(--giro, 0deg) + 6deg));
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 6. RESPONSIVO ---------- */
+@media (max-width: 1024px) {
+  .nav {
+    display: none;
+  }
+
+  .kits__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.2rem;
+  }
+
+  .kit--destaque {
+    transform: none;
+  }
+
+  .nutrientes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nutrientes .nutriente:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__grid,
+  .filme-sec__grid,
+  .porque__grid,
+  .para-quem__grid,
+  .garantia__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero__titulo,
+  .hero__sub {
+    margin-inline: auto;
+  }
+
+  .selos {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    min-height: 300px;
+    order: -1;
+  }
+
+  .hero__caixa-img {
+    width: min(260px, 70vw);
+  }
+
+  .filme-sec {
+    text-align: center;
+  }
+
+  .filme-sec__visual {
+    min-height: 240px;
+  }
+
+  .filme {
+    width: 150px;
+    height: 210px;
+  }
+
+  .filme-sec__lista {
+    grid-template-columns: 1fr;
+    text-align: left;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .nutrientes {
+    grid-template-columns: 1fr;
+  }
+
+  .nutriente--destaque {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.8rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .porque h2 {
+    max-width: none;
+  }
+
+  .passos {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .passos::before {
+    display: none;
+  }
+
+  .dica {
+    border-radius: var(--raio);
+  }
+
+  .para-quem__visual {
+    max-width: 240px;
+  }
+
+  .kits__grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+
+  .garantia__grid {
+    justify-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .selo-garantia {
+    width: 180px;
+  }
+
+  .cta-fixo {
+    display: flex;
+  }
+
+  .hero__produto {
+    font-size: clamp(2.8rem, 1.5rem + 7vw, 4rem);
+  }
+
+  /* arcos: menores e encostados na borda, para não cobrir o texto */
+  .arco--ident {
+    width: 140px;
+    right: -100px;
+    top: 2%;
+  }
+
+  .arco--filme {
+    width: 170px;
+    right: -110px;
+    top: 2%;
+  }
+
+  .arco--composicao {
+    width: 150px;
+    left: -105px;
+    top: 6%;
+  }
+
+  .arco--porque {
+    width: 150px;
+    left: -105px;
+    bottom: 4%;
+  }
+
+  .arco--como-usar {
+    width: 150px;
+    right: -100px;
+    top: -10px;
+  }
+
+  .arco--faq {
+    width: 140px;
+    left: -100px;
+    top: 4%;
+  }
+
+  .arco--trans-34 {
+    width: 120px;
+    right: -30px;
+    top: -40px;
+  }
+
+  .arco--trans-79 {
+    width: 130px;
+    left: -40px;
+    bottom: -40px;
+  }
+
+  .faixa__trilho {
+    font-size: var(--t-sm);
+  }
+
+  /* no celular a caixa fica em cima do texto: o painel termina
+     logo abaixo dela, para as linhas de luz não riscarem o texto */
+  .hero__painel {
+    bottom: -10px;
+    width: 70%;
+  }
+
+  /* no celular as fotos laterais ficam estreitas e mais fracas,
+     só nas bordas, para não brigar com o texto centralizado */
+  .hero__foto {
+    width: 45%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 420px) {
+  .barra-topo p {
+    font-size: 0.75rem;
+  }
+
+  .barra-topo span {
+    margin-inline: 0.3rem;
+  }
+
+  .header .btn {
+    padding: 0.7rem 1.1rem 0.6rem;
+  }
+}
+
+/* ---------- 7. MOVIMENTO REDUZIDO ----------
+   Quem ativa "reduzir movimento" no sistema não vê nenhuma animação. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arco {
+    animation: none;
+    transform: rotate(var(--giro, 0deg));
+  }
+
+  .arco--grande,
+  .hero__caixa-img,
+  .hero__sombra,
+  .faixa__trilho {
+    animation: none;
+  }
+
+  .cta-fixo,
+  .btn,
+  .header,
+  .faq summary::after,
+  .tabela summary::after {
+    transition: none;
+  }
+}

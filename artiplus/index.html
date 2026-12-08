@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artiplus | SevenDay Natural</title>
+  <!-- TODO: REMOVER esta linha quando a LP for ao ar no domínio oficial.
+       Enquanto é prévia, pede ao Google para não indexar a página. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description"
+    content="Artiplus: suplemento alimentar em filme orodispersível com vitaminas D e K1, colágeno tipo II, condroitina, glucosamina e MSM. A vitamina K auxilia na manutenção dos ossos. Sabor menta, 1 sachê ao dia.">
+
+  <!-- Fontes: Poiret One (nome do produto), Josefin Sans (títulos), Nunito Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Poiret+One&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- 0 · BARRA DE TOPO + HEADER -->
+  <div class="barra-topo">
+    <p>Frete grátis a partir de 3 caixas <span aria-hidden="true">✦</span> 12x sem juros <span
+        aria-hidden="true">✦</span> Garantia de 30 dias</p>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <!-- TODO: trocar pelo arquivo da logo (assets/img/logo-sevenday.svg) -->
+      <a href="#topo" class="logo" aria-label="SevenDay Natural, voltar ao início">
+        <span class="logo__seven">sevenday</span>
+        <span class="logo__natural">natural</span>
+      </a>
+
+      <nav class="nav" aria-label="Seções da página">
+        <a href="#filme">Como funciona</a>
+        <a href="#composicao">Composição</a>
+        <a href="#kits">Kits</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <a href="#kits" class="btn btn--verde">Comprar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 1 · HERO -->
+    <!-- TODO: imagens de joelhos e cotovelos ao fundo do hero (a enviar pelo Cadinho).
+         Basta trocar "none" pelo url(...) nas variáveis --foto-* do .hero, no CSS. -->
+    <section class="secao hero" id="topo">
+      <!-- Fotos de fundo do hero (laterais), tingidas de vermelho pelo CSS.
+           As imagens são escolhidas no CSS, nas variáveis --foto-esq, --foto-dir e --foto-painel. -->
+      <div class="hero__foto hero__foto--esq" aria-hidden="true"></div>
+      <div class="hero__foto hero__foto--dir" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__texto">
+          <h1 class="hero__produto">Artiplus</h1>
+          <h2 class="hero__titulo">Cuidado diário para quem não quer parar.</h2>
+          <p class="hero__sub">Vitaminas D e K1, colágeno tipo II, condroitina, glucosamina e MSM em filmes que
+            dissolvem na língua. A vitamina K auxilia na manutenção dos ossos. Sem água, sem cápsula, sabor menta.</p>
+
+          <ul class="selos" aria-label="Destaques do produto">
+            <li><strong>266%</strong> do VD de vitamina D</li>
+            <li><strong>1 sachê</strong> ao dia</li>
+            <li>Sabor <strong>menta</strong></li>
+            <li>Sem glúten e sem lactose</li>
+          </ul>
+
+          <a href="#kits" class="btn btn--claro btn--grande">Quero meu Artiplus</a>
+          <p class="hero__garantias">Garantia de 30 dias · 12x sem juros · Frete grátis a partir de 3 caixas</p>
+        </div>
+
+        <div class="hero__visual">
+          <!-- TODO: imagem de fundo do hero (com pódio), a enviar pelo Cadinho.
+               Quando chegar, siga o modelo do Aura (bloco 8 do CSS de lá, com unidades cqw).
+               Por enquanto, a caixa flutua sobre um brilho e uma sombra desenhados em CSS. -->
+          <!-- TODO: trocar pela arte nova da caixa, SEM o selo "FDA Approved" e com os dados atuais
+               (30 sachês com 2 filmes, 7,2 g). Esta é a do mockup antigo. -->
+          <!-- painel escuro atrás da caixa: também recebe uma foto (--foto-painel) -->
+          <div class="hero__painel" aria-hidden="true"></div>
+          <div class="hero__brilho" aria-hidden="true"></div>
+          <img class="hero__caixa-img" src="assets/img/produto/artiplus-caixa.webp" width="800" height="768"
+            alt="Caixa do Artiplus, suplemento alimentar em filme orodispersível, sabor menta">
+          <div class="hero__sombra" aria-hidden="true"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 1b · FAIXAS CRUZADAS (entre o hero e a identificação), como no modelo.
+         São só decorativas (o nome repetido não ajuda quem usa leitor de tela),
+         por isso aria-hidden. O texto aparece 2 vezes em cada faixa para o
+         movimento "dar a volta" sem emenda (veja @keyframes rolar no CSS). -->
+    <div class="faixas" aria-hidden="true">
+      <div class="faixa faixa--tras">
+        <p class="faixa__trilho">ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span>
+          ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span></p>
+      </div>
+      <div class="faixa faixa--frente">
+        <p class="faixa__trilho">ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span>
+          ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span></p>
+      </div>
+    </div>
+
+    <!-- 2 · IDENTIFICAÇÃO -->
+    <section class="secao secao--div-fim identificacao">
+      <img class="arco arco--ident" src="assets/img/decorativos/arcos-02.svg" alt="" aria-hidden="true">
+      <div class="container container--estreito">
+        <h2>Para quem gosta de se movimentar.</h2>
+        <p>Subir escadas, caminhar no fim da tarde, treinar, brincar no chão com quem você ama. Com o passar dos anos,
+          ou com uma rotina mais intensa, o corpo pede mais atenção. Os ossos e as articulações sustentam cada um desses
+          momentos.</p>
+        <p class="identificacao__destaque">Sem promessas milagrosas. É um suporte nutricional para o dia a dia, junto
+          com
+          alimentação equilibrada e atividade física.</p>
+        <a href="#kits" class="btn btn--vinho">Quero cuidar das minhas articulações</a>
+      </div>
+      <svg class="div div--curva cor--profundo" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 Q720,240 1440,0 L1440,120 L0,120 Z" />
+      </svg>
+    </section>
+
+    <!-- 3 · DIFERENCIAL: FILME ORODISPERSÍVEL -->
+    <section class="secao filme-sec" id="filme">
+      <img class="arco arco--filme" src="assets/img/decorativos/arcos-01.svg" alt="" aria-hidden="true">
+      <div class="container filme-sec__grid">
+        <div class="filme-sec__visual">
+          <!-- TODO: foto real do filme do Artiplus (assets/img/filme/filme-artiplus.webp).
+               Enquanto não chega, as 2 lâminas verdes (o corante é clorofila) são desenhadas em CSS. -->
+          <div class="filme" role="img" aria-label="Ilustração de dois filmes orodispersíveis verdes">
+            <span>2</span>
+          </div>
+        </div>
+
+        <div>
+          <h2>Esqueça a cápsula. Coloque na língua.</h2>
+          <p class="filme-sec__intro">O Artiplus vem em filme orodispersível: lâminas finas que se desfazem sozinhas na
+            boca.</p>
+
+          <ul class="filme-sec__lista">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+              </svg>
+              <div><strong>Dissolve em segundos</strong><span>direto na língua</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" />
+                <path d="m4 4 16 16" />
+              </svg>
+              <div><strong>Não precisa de água</strong><span>use onde estiver</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z" />
+                <path d="M5 19 13 11" />
+              </svg>
+              <div><strong>Sabor menta</strong><span>refrescante</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="4" width="14" height="16" rx="2" />
+                <path d="M5 9h14" />
+              </svg>
+              <div><strong>Sachê individual</strong><span>2 filmes por sachê, 1 sachê por dia</span></div>
+            </li>
+          </ul>
+          <a href="#kits" class="btn btn--claro filme-sec__btn">Quero experimentar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · COMPOSIÇÃO -->
+    <section class="secao secao--div-fim secao--div-topo composicao" id="composicao">
+      <svg class="div div--gotas cor--profundo div--topo" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMin slice"
+        aria-hidden="true">
+        <path
+          d="M0,0 L1440,0 L1440,34 L1358,34 Q1350,34 1350,42 C1350,68 1304,68 1304,42 Q1304,34 1296,34 L1276,34 Q1268,34 1268,42 C1268,82 1208,82 1208,42 Q1208,34 1200,34 L1173,34 Q1165,34 1165,42 C1165,61 1107,61 1107,42 Q1107,34 1099,34 L1080,34 Q1072,34 1072,42 C1072,94 1031,94 1031,42 Q1031,34 1023,34 L949,34 Q941,34 941,42 C941,73 908,73 908,42 Q908,34 900,34 L850,34 Q842,34 842,42 C842,96 813,96 813,42 Q813,34 805,34 L773,34 Q765,34 765,42 C765,85 731,85 731,42 Q731,34 723,34 L674,34 Q666,34 666,42 C666,111 621,111 621,42 Q621,34 613,34 L562,34 Q554,34 554,42 C554,95 522,95 522,42 Q522,34 514,34 L494,34 Q486,34 486,42 C486,94 437,94 437,42 Q437,34 429,34 L376,34 Q368,34 368,42 C368,72 339,72 339,42 Q339,34 331,34 L290,34 Q282,34 282,42 C282,108 222,108 222,42 Q222,34 214,34 L181,34 Q173,34 173,42 C173,74 124,74 124,42 Q124,34 116,34 L97,34 Q89,34 89,42 C89,95 48,95 48,42 Q48,34 40,34 L0,34 Z" />
+        <circle cx="1327" cy="78" r="5" />
+        <circle cx="1136" cy="77" r="5" />
+        <circle cx="828" cy="109" r="5" />
+        <circle cx="748" cy="96" r="9" />
+        <circle cx="252" cy="127" r="8" />
+        <circle cx="68" cy="112" r="7" />
+      </svg>
+      <img class="arco arco--composicao" src="assets/img/decorativos/arcos-02.svg" alt="" aria-hidden="true">
+      <!-- arco sobre a transição 3 → 4 (em cima das gotas) -->
+      <img class="arco arco--trans-34" src="assets/img/decorativos/arcos-03.svg" alt="" aria-hidden="true">
+
+      <div class="container">
+        <h2 class="titulo-centro">6 ativos em um sachê.</h2>
+
+        <div class="nutrientes">
+          <article class="nutriente nutriente--destaque">
+            <p class="nutriente__numero">D<span>+</span>K1</p>
+            <div>
+              <h3>Vitaminas D e K1</h3>
+              <p class="nutriente__vd">Vitamina D: 40 mcg · 266,5% VD &nbsp;|&nbsp; Vitamina K1: 100 mcg · 83,5% VD</p>
+              <p>A vitamina D auxilia na formação de ossos e dentes.<br>
+                A vitamina K auxilia na manutenção dos ossos.</p>
+            </div>
+          </article>
+
+          <article class="nutriente">
+            <h3>Colágeno tipo II</h3>
+            <p class="nutriente__itens">Não desnaturado · 40 mg</p>
+            <!-- TODO: alegação oficial da IN 28/2018, a confirmar com o responsável técnico da fábrica -->
+            <p class="pendente">[Alegação oficial a confirmar com a fábrica]</p>
+          </article>
+
+          <article class="nutriente">
+            <h3>Condroitina + glucosamina</h3>
+            <p class="nutriente__itens">20 mg cada</p>
+            <!-- TODO: alegação oficial da IN 28/2018, a confirmar com o responsável técnico da fábrica -->
+            <p class="pendente">[Alegação oficial a confirmar com a fábrica]</p>
+          </article>
+
+          <article class="nutriente">
+            <h3>MSM</h3>
+            <p class="nutriente__itens">Metilsulfonilmetano · 20 mg</p>
+            <p>Fonte de enxofre orgânico.</p>
+          </article>
+        </div>
+
+        <details class="tabela">
+          <summary>Ver tabela nutricional completa</summary>
+          <div class="tabela__corpo">
+            <table>
+              <caption>Informação nutricional · Porções por embalagem: 30 · Porção: 240 mg (2 filmes)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Quantidade por porção</th>
+                  <th scope="col">240 mg</th>
+                  <th scope="col">%VD*</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Vitamina D</th>
+                  <td>40 mcg</td>
+                  <td>266,5</td>
+                </tr>
+                <tr>
+                  <th scope="row">Vitamina K</th>
+                  <td>100 mcg</td>
+                  <td>83,5</td>
+                </tr>
+                <tr>
+                  <th scope="row">Condroitina</th>
+                  <td>20 mg</td>
+                  <td>–</td>
+                </tr>
+                <tr>
+                  <th scope="row">Glucosamina</th>
+                  <td>20 mg</td>
+                  <td>–</td>
+                </tr>
+                <tr>
+                  <th scope="row">MSM</th>
+                  <td>20 mg</td>
+                  <td>–</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fonte de colágeno tipo II não desnaturado</th>
+                  <td>40 mg</td>
+                  <td>–</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="tabela__nota">Não contém quantidades significativas de valor energético, carboidratos totais,
+              açúcares totais, açúcares adicionados, proteínas, gorduras totais, gorduras saturadas, gorduras trans,
+              fibra alimentar e sódio. *Percentual de valores diários fornecidos pela porção.</p>
+            <!-- ATENÇÃO: a pedido do Cadinho, a vitamina está como "K1 (fitonadiona)".
+                 O rótulo atual diz "K2 (fitonadiona)" e será corrigido na arte. -->
+            <p class="tabela__nota"><strong>Ingredientes:</strong> colágeno de frango com colágeno tipo II não
+              desnaturado, sulfato de condroitina produzido a partir da fermentação de <i>Escherichia coli</i>,
+              cloridrato de glucosamina obtido a partir da fermentação de <i>E. coli</i> AT-29, metilsulfonilmetano,
+              vitamina K1 (fitonadiona), vitamina D3 (colecalciferol), aroma artificial de menta, edulcorantes
+              acessulfame de potássio e sucralose, emulsificantes lecitina de soja e carragena, conservantes sorbato de
+              potássio e benzoato de sódio, espessantes pullulan e goma xantana, corante verde clorofila.
+              <strong>Não contém glúten. Não contém lactose. Alérgicos: contém derivados de soja. Contém derivados de
+                crustáceos.</strong>
+            </p>
+          </div>
+        </details>
+        <p class="centro"><a href="#kits" class="btn btn--vinho">Ver os kits</a></p>
+      </div>
+      <!-- divisor de camadas (antes ficava entre o hero e a identificação) -->
+      <svg class="div div--camadas cor--vivo" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="div__c1" d="M0,40 C200,100 420,10 700,50 C980,90 1180,10 1440,45 L1440,120 L0,120 Z" />
+        <path class="div__c2" d="M0,70 C260,20 520,110 800,72 C1060,38 1260,100 1440,66 L1440,120 L0,120 Z" />
+        <path d="M0,92 C300,62 600,120 900,92 C1140,70 1300,104 1440,90 L1440,120 L0,120 Z" />
+      </svg>
+    </section>
+
+    <!-- 5 · POR QUE ESCOLHER (faixa forte) -->
+    <section class="secao secao--div-fim porque">
+      <img class="arco arco--porque" src="assets/img/decorativos/arcos-02.svg" alt="" aria-hidden="true">
+      <div class="container porque__grid">
+        <h2>Feito para caber na sua rotina.</h2>
+        <ul class="porque__lista">
+          <li><strong>Prático.</strong> 1 sachê ao dia, sem água.</li>
+          <li><strong>Completo.</strong> 6 ativos em uma única dose.</li>
+          <li><strong>Sem glúten e sem lactose.</strong> Contém derivados de soja e de crustáceos.</li>
+          <li><strong>Indústria brasileira.</strong> Direto da fábrica.</li>
+          <li><strong>Risco zero.</strong> Garantia de 30 dias.</li>
+        </ul>
+        <a href="#kits" class="btn btn--claro porque__btn">Escolher meu kit</a>
+      </div>
+      <!-- Respingo: preso embaixo (xMidYMax), como no Aura, para a borda reta encostar na próxima seção -->
+      <svg class="div div--respingo cor--rose" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true">
+        <path
+          d="M0,120 L0,78 C90,60 150,92 240,70 C300,55 330,20 380,38 C430,56 410,88 480,82 C560,75 600,48 690,58 C760,66 780,30 830,26 C880,22 890,62 950,70 C1040,82 1080,44 1170,52 C1240,58 1260,84 1330,76 C1380,70 1410,60 1440,62 L1440,120 Z" />
+        <circle cx="380" cy="10" r="7" />
+        <circle cx="830" cy="6" r="5" />
+        <circle cx="560" cy="40" r="6" />
+        <circle cx="1120" cy="30" r="8" />
+        <circle cx="205" cy="48" r="5" />
+      </svg>
+    </section>
+
+    <!-- 6 · COMO USAR -->
+    <section class="secao secao--div-fim como-usar">
+      <img class="arco arco--como-usar" src="assets/img/decorativos/arcos-01.svg" alt="" aria-hidden="true">
+
+      <div class="container">
+        <h2 class="titulo-centro">Simples assim.</h2>
+        <ol class="passos">
+          <li><span class="passos__num" aria-hidden="true">1</span>
+            <p>Abra o sachê e retire o papel protetor dos filmes.</p>
+          </li>
+          <li><span class="passos__num" aria-hidden="true">2</span>
+            <p>Coloque os 2 filmes sobre a língua.</p>
+          </li>
+          <li><span class="passos__num" aria-hidden="true">3</span>
+            <p>Aguarde alguns segundos até dissolverem por completo.</p>
+          </li>
+        </ol>
+        <p class="dica">Dica: depois de aberto, consuma o sachê na hora. Escolha um horário fixo, porque a constância
+          faz
+          diferença no suporte nutricional.</p>
+        <p class="centro"><a href="#kits" class="btn btn--vinho">Começar hoje</a></p>
+      </div>
+      <svg class="div div--curva cor--nevoa" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 Q720,240 1440,0 L1440,120 L0,120 Z" />
+      </svg>
+    </section>
+
+    <!-- 7 · PARA QUEM É -->
+    <section class="secao secao--div-fim para-quem">
+      <!-- arco sobre a transição 7/8 → 9 (em cima das camadas, sem entrar nos cards dos kits) -->
+      <img class="arco arco--trans-79" src="assets/img/decorativos/arcos-04.svg" alt="" aria-hidden="true">
+      <div class="container para-quem__grid">
+        <div>
+          <h2>Para quem é.</h2>
+          <ul class="indicacao">
+            <li class="indicacao--sim">Adultos a partir de 19 anos, homens e mulheres</li>
+            <li class="indicacao--sim">Quem quer cuidar dos ossos e das articulações com praticidade</li>
+            <li class="indicacao--nao"><strong>Não indicado</strong> para gestantes, lactantes e crianças</li>
+            <li class="indicacao--alerta"><strong>Alérgicos:</strong> contém derivados de soja e de crustáceos</li>
+          </ul>
+          <a href="#kits" class="btn btn--vinho para-quem__btn">É para mim: ver os kits</a>
+        </div>
+        <div class="para-quem__visual" aria-hidden="true">
+          <img class="arco--grande" src="assets/img/decorativos/arcos-01.svg" alt="">
+        </div>
+      </div>
+      <svg class="div div--camadas cor--vivo" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="div__c1" d="M0,40 C200,100 420,10 700,50 C980,90 1180,10 1440,45 L1440,120 L0,120 Z" />
+        <path class="div__c2" d="M0,70 C260,20 520,110 800,72 C1060,38 1260,100 1440,66 L1440,120 L0,120 Z" />
+        <path d="M0,92 C300,62 600,120 900,92 C1140,70 1300,104 1440,90 L1440,120 L0,120 Z" />
+      </svg>
+    </section>
+
+    <!-- 8 · DEPOIMENTOS (oculta até termos depoimentos reais e autorizados: remova o atributo hidden) -->
+    <section class="secao depoimentos" hidden>
+      <div class="container">
+        <h2 class="titulo-centro">Quem usa, conta.</h2>
+        <!-- cards de depoimento aqui -->
+      </div>
+    </section>
+
+    <!-- 9 · KITS (sem decorativos) -->
+    <section class="secao kits" id="kits">
+      <div class="container">
+        <h2 class="titulo-centro">Escolha seu kit.</h2>
+        <p class="kits__sub">Quanto mais tempo, menor o preço por dia.</p>
+
+        <div class="kits__grid">
+
+          <article class="kit">
+            <h3 class="kit__nome">1 caixa</h3>
+            <p class="kit__duracao">30 dias</p>
+            <p class="kit__dia"><span>R$</span> 9,57 <small>por dia</small></p>
+            <p class="kit__parcela">12x de R$ 23,92</p>
+            <p class="kit__vista">ou R$ 287,00 à vista no Pix ou boleto</p>
+            <ul class="kit__extras">
+              <li>Frete calculado no carrinho</li>
+            </ul>
+            <!-- TODO: link do produto no WooCommerce -->
+            <a href="#" class="btn btn--vinho kit__btn" data-kit="1">Comprar 1 caixa</a>
+          </article>
+
+          <article class="kit">
+            <p class="kit__etiqueta">Frete grátis</p>
+            <h3 class="kit__nome">3 caixas</h3>
+            <p class="kit__duracao">90 dias</p>
+            <p class="kit__dia"><span>R$</span> 8,30 <small>por dia</small></p>
+            <p class="kit__parcela">12x de R$ 62,25</p>
+            <p class="kit__vista">ou R$ 747,00 à vista no Pix ou boleto</p>
+            <p class="kit__economia">Você economiza R$ 114</p>
+            <ul class="kit__extras">
+              <li>Brinde: 1 pomada FortePlus</li>
+              <li>Frete grátis</li>
+            </ul>
+            <!-- TODO: foto da pomada (assets/img/brindes/forteplus.webp) -->
+            <div class="placeholder placeholder--brinde" aria-hidden="true">foto da pomada FortePlus</div>
+            <!-- TODO: link do produto no WooCommerce -->
+            <a href="#" class="btn btn--vinho kit__btn" data-kit="3">Comprar 3 caixas</a>
+          </article>
+
+          <article class="kit kit--destaque">
+            <p class="kit__etiqueta">Melhor custo-benefício</p>
+            <h3 class="kit__nome">6 caixas</h3>
+            <p class="kit__duracao">180 dias</p>
+            <p class="kit__dia"><span>R$</span> 7,63 <small>por dia</small></p>
+            <p class="kit__parcela">12x de R$ 114,50</p>
+            <p class="kit__vista">ou R$ 1.374,00 à vista no Pix ou boleto</p>
+            <p class="kit__economia">Você economiza R$ 348</p>
+            <ul class="kit__extras">
+              <li>Brinde: 2 pomadas FortePlus</li>
+              <li>Frete grátis</li>
+            </ul>
+            <!-- TODO: foto da pomada (assets/img/brindes/forteplus.webp) -->
+            <div class="placeholder placeholder--brinde" aria-hidden="true">foto das 2 pomadas FortePlus</div>
+            <!-- TODO: link do produto no WooCommerce -->
+            <a href="#" class="btn btn--vinho kit__btn" data-kit="6">Comprar 6 caixas</a>
+          </article>
+
+          <article class="kit">
+            <p class="kit__etiqueta">Kit completo</p>
+            <h3 class="kit__nome">12 caixas</h3>
+            <p class="kit__duracao">360 dias</p>
+            <p class="kit__dia"><span>R$</span> 6,23 <small>por dia</small></p>
+            <p class="kit__parcela">12x de R$ 187,00</p>
+            <p class="kit__vista">ou R$ 2.244,00 à vista no Pix ou boleto</p>
+            <p class="kit__economia">Você economiza R$ 1.200</p>
+            <ul class="kit__extras">
+              <li>Brinde: 1 pomada FortePlus + kit capilar FortHorse (shampoo, condicionador, leave-in e máscara)</li>
+              <li>Frete grátis</li>
+            </ul>
+            <!-- TODO: foto do kit FortHorse (assets/img/brindes/forthorse.webp) -->
+            <div class="placeholder placeholder--brinde" aria-hidden="true">foto do kit FortHorse</div>
+            <!-- TODO: link do produto no WooCommerce -->
+            <a href="#" class="btn btn--vinho kit__btn" data-kit="12">Comprar 12 caixas</a>
+          </article>
+
+        </div>
+        <p class="kits__nota">Boleto somente à vista. Parcelamento em até 12x sem juros no cartão.</p>
+      </div>
+    </section>
+
+    <!-- 9b · FAIXAS CRUZADAS entre Kits e Garantia (as mesmas de baixo do hero).
+         A classe faixas--kits só troca as cores de fundo de cima e de baixo. -->
+    <div class="faixas faixas--kits" aria-hidden="true">
+      <div class="faixa faixa--tras">
+        <p class="faixa__trilho">ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span>
+          ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span></p>
+      </div>
+      <div class="faixa faixa--frente">
+        <p class="faixa__trilho">ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span>
+          ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS
+          <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span> ARTIPLUS <span>✦</span></p>
+      </div>
+    </div>
+
+    <!-- 10 · GARANTIA (sem decorativos) -->
+    <section class="secao secao--div-fim garantia">
+      <div class="container garantia__grid">
+        <div class="selo-garantia" aria-hidden="true">
+          <span class="selo-garantia__num">30</span>
+          <span class="selo-garantia__txt">dias de garantia</span>
+        </div>
+        <div>
+          <h2>Experimente sem risco por 30 dias.</h2>
+          <dl class="garantia__regras">
+            <dt>Até 7 dias após receber</dt>
+            <dd>Devolva e receba 100% do valor (direito de arrependimento).</dd>
+            <dt>Do 8º ao 30º dia</dt>
+            <dd>Não gostou? Devolva sem perguntas e pague só pelas caixas abertas.</dd>
+          </dl>
+          <p class="garantia__selos">Compra segura · Pagamento protegido · Nota fiscal</p>
+          <a href="#kits" class="btn btn--claro">Comprar sem risco</a>
+        </div>
+      </div>
+      <svg class="div div--respingo cor--rose" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true">
+        <path
+          d="M0,120 L0,78 C90,60 150,92 240,70 C300,55 330,20 380,38 C430,56 410,88 480,82 C560,75 600,48 690,58 C760,66 780,30 830,26 C880,22 890,62 950,70 C1040,82 1080,44 1170,52 C1240,58 1260,84 1330,76 C1380,70 1410,60 1440,62 L1440,120 Z" />
+        <circle cx="380" cy="10" r="7" />
+        <circle cx="830" cy="6" r="5" />
+        <circle cx="560" cy="40" r="6" />
+        <circle cx="1120" cy="30" r="8" />
+        <circle cx="205" cy="48" r="5" />
+      </svg>
+    </section>
+
+    <!-- 11 · FAQ -->
+    <section class="secao secao--div-fim faq" id="faq">
+      <img class="arco arco--faq" src="assets/img/decorativos/arcos-02.svg" alt="" aria-hidden="true">
+      <div class="container container--estreito">
+        <h2 class="titulo-centro">Dúvidas frequentes.</h2>
+
+        <div class="faq__lista">
+          <details>
+            <summary>Tem gosto?</summary>
+            <p>Sim, sabor menta.</p>
+          </details>
+          <details>
+            <summary>Precisa de água?</summary>
+            <p>Não. Os filmes dissolvem na língua em alguns segundos.</p>
+          </details>
+          <details>
+            <summary>Por que são 2 filmes?</summary>
+            <p>A porção diária é de 240 mg, dividida em 2 filmes de 120 mg que vêm juntos no mesmo sachê.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo dura uma caixa?</summary>
+            <p>30 dias. São 30 sachês, 1 por dia.</p>
+          </details>
+          <details>
+            <summary>Por quanto tempo devo usar?</summary>
+            <p>O suporte nutricional depende de uso contínuo, junto com uma alimentação equilibrada.</p>
+          </details>
+          <details>
+            <summary>Contém glúten, lactose ou alergênicos?</summary>
+            <p>Não contém glúten nem lactose. Contém derivados de soja e de crustáceos.</p>
+          </details>
+          <details>
+            <summary>Posso usar se tomo remédios ou outros suplementos?</summary>
+            <p>Este produto não é um medicamento. Não exceda a recomendação diária e, em caso de dúvida, consulte um
+              médico ou nutricionista.</p>
+          </details>
+          <details>
+            <summary>Como funciona a garantia?</summary>
+            <p>Até 7 dias após receber, você pode devolver e receber 100% do valor. Do 8º ao 30º dia, se não gostar,
+              devolve sem perguntas e paga só pelas caixas abertas.</p>
+          </details>
+          <details>
+            <summary>Quais são as formas de pagamento?</summary>
+            <p>Cartão em até 12x sem juros, Pix com confirmação imediata e boleto somente à vista, com confirmação em
+              até 3 dias úteis.</p>
+          </details>
+          <details>
+            <summary>Qual é o prazo de entrega?</summary>
+            <p>Até 7 dias após a confirmação do pagamento.</p>
+          </details>
+        </div>
+        <p class="centro faq__cta"><a href="#kits" class="btn btn--vinho">Escolher meu kit</a></p>
+      </div>
+      <svg class="div div--camadas cor--cacau" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="div__c1" d="M0,40 C200,100 420,10 700,50 C980,90 1180,10 1440,45 L1440,120 L0,120 Z" />
+        <path class="div__c2" d="M0,70 C260,20 520,110 800,72 C1060,38 1260,100 1440,66 L1440,120 L0,120 Z" />
+        <path d="M0,92 C300,62 600,120 900,92 C1140,70 1300,104 1440,90 L1440,120 L0,120 Z" />
+      </svg>
+    </section>
+
+  </main>
+
+  <!-- 12 · ADVERTÊNCIAS + RODAPÉ (sem decorativos) -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__advertencias">
+        <h2>Advertências</h2>
+        <p>Este produto não é um medicamento. Não exceder a recomendação diária de consumo indicada na embalagem.
+          Mantenha fora do alcance de crianças. Este produto não deve ser consumido por gestantes, lactantes e crianças.
+          Indicado para indivíduos com idade a partir de 19 anos. Não contém glúten. Não contém lactose. Alérgicos:
+          contém derivados de soja. Contém derivados de crustáceos.</p>
+      </div>
+      <div class="rodape__info">
+        <!-- TODO: conferir os dados no rótulo / com a empresa (a lateral da caixa estava ilegível) -->
+        <p><strong>SevenDay Natural</strong> · CNPJ [a preencher]</p>
+        <p>Fabricado por [fabricante, conforme rótulo] · Distribuído por [distribuidor, conforme rótulo]</p>
+        <p>Contato: [e-mail] · [WhatsApp]</p>
+        <nav class="rodape__links" aria-label="Políticas">
+          <!-- TODO: links das políticas -->
+          <a href="#">Trocas e devoluções</a>
+          <a href="#">Política de privacidade</a>
+          <a href="#">Termos de uso</a>
+        </nav>
+        <p class="rodape__copy">© <span id="ano">2026</span> SevenDay Natural. Imagens meramente ilustrativas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CTA FIXO (celular): aparece depois do hero e some na seção de kits -->
+  <div class="cta-fixo" id="ctaFixo" aria-hidden="true">
+    <p>A partir de <strong>R$ 6,23</strong> por dia</p>
+    <a href="#kits" class="btn btn--vinho" tabindex="-1">Comprar</a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
